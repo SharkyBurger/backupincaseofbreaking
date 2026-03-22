@@ -18,12 +18,14 @@
     <body class="font-sans antialiased bg-gray-50 text-gray-800">
         <x-banner />
 
-        <div class="min-h-screen flex">
+        <div class="min-h-screen flex" x-data="{ sidebarOpen: true }">
             {{-- Sidebar --}}
-<aside class="w-64 bg-gray-900 text-white shadow-lg flex-shrink-0" style="min-height: calc(100vh);">
-    <div class="p-6 flex items-center justify-center border-b border-gray-700">
-        <h2 class="text-2xl font-bold tracking-tight">Admin Panel</h2>
-    </div>
+            <aside class="bg-gray-900 text-white shadow-lg flex-shrink-0 overflow-y-auto transition-all duration-300 ease-in-out"
+                   :class="sidebarOpen ? 'w-64' : 'w-0'"
+                   style="min-height: calc(100vh);">
+                <div class="p-6 flex items-center justify-center border-b border-gray-700">
+                    <h2 class="text-2xl font-bold tracking-tight">Admin Panel</h2>
+                </div>
     <nav class="p-4 space-y-2">
         
         {{-- Standard Links (Accessible by All) --}}
@@ -379,6 +381,10 @@
                         <i class="fas fa-solid fa-file-signature mr-3 text-lg"></i>
                         {{ __('Manage Enrollments') }}
                     </x-nav-link>
+                    <x-nav-link href="{{ route('enrollments.generate-student-account') }}" :active="request()->routeIs('enrollments.generate-student-account')">
+                        <i class="fas fa-solid fa-user-plus mr-3 text-lg"></i>
+                        {{ __('Generate Student Account') }}
+                    </x-nav-link>
                     <x-nav-link href="{{ route('programs.index') }}" :active="request()->routeIs('programs.*')">
                         <i class="fas fa-solid fa-landmark   mr-3 text-lg"></i>
                         {{ __('Manage Programs') }}
@@ -519,8 +525,16 @@
             <div class="flex-1 flex flex-col">
                 {{-- Navigation Menu (Top Bar) --}}
                 <header class="bg-white shadow-sm sticky top-0 z-50">
-                    <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
-                        @livewire('navigation-menu')
+                    <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+                        <button @click="sidebarOpen = !sidebarOpen"
+                                class="p-2 rounded-md text-gray-600 hover:bg-gray-100 focus:outline-none">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                            </svg>
+                        </button>
+                        <div class="flex-1">
+                            @livewire('navigation-menu')
+                        </div>
                     </div>
                 </header>
 

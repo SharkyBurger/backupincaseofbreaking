@@ -15,7 +15,6 @@ class Student extends Model
         'first_name',
         'middle_name',    // ADDED: To ensure middle names can be saved/displayed
         'last_name',
-        'middle_name',
         'email',
         'date_of_birth',
         'section_id',
@@ -62,15 +61,7 @@ class Student extends Model
                     ->withTimestamps();
     }
 
-    /**
-     * Relationship with Enrollments
-     */
-    public function enrollments()
-    {
-        return $this->hasMany(Enrollment::class);
-    }
 
-   
 public function courseBlocks() {
     return $this->belongsToMany(CourseBlock::class, 'student_courseblock', 'student_id', 'course_block_id');
 }

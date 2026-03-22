@@ -168,7 +168,7 @@ Route::middleware([
        Route::get('/enrollments', [EnrollmentController::class, 'index'])->name('enrollments.index');
         Route::post('/enrollments', [EnrollmentController::class, 'store'])->name('enrollments.store');
         Route::delete('/enrollments/{enrollment}', [EnrollmentController::class, 'destroy'])->name('enrollments.destroy');
-       
+        Route::get('/generate-student-account', [EnrollmentController::class, 'generateStudentAccount'])->name('enrollments.generate-student-account');
 
 // List View
     Route::get('/course-blocks', [CourseBlockController::class, 'index'])->name('course_blocks.index');

@@ -64,4 +64,9 @@ class EnrollmentController extends Controller
         $enrollment->delete();
         return back()->with('success', 'Enrollment record has been removed.');
     }
+
+    public function generateStudentAccount()
+    {
+        return view('enrollments.generate-student-account');
+    }
 }
